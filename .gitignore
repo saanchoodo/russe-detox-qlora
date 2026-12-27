@@ -10,6 +10,7 @@
 
 # Окружения Python и кеши Jupyter
 .venv/
+/.venv-gpu/
 venv/
 __pycache__/
 *.py[cod]
@@ -33,6 +34,7 @@ htmlcov/
 /models/
 /checkpoints/
 /predictions/
+/*-results.tar.gz
 /wandb/
 *.safetensors
 *.ckpt
