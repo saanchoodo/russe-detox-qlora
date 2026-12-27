@@ -51,3 +51,6 @@ htmlcov/
 *.out
 *.synctex.gz
 *.toc
+
+/russe-adapters.tar.gz
+/russe-adapters.tar.gz.sha256
