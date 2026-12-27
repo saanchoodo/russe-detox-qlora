@@ -54,3 +54,17 @@
 После каждой крупной задачи и перед завершением сессии обновляй STATUS
 и PLAN, при изменениях структуры — карту выше. Держи эти файлы компактными.
 При разрастании предупреди пользователя и предложи архив в `docs/archive/`.
+
+## Финальная оценка и отчёт
+
+- `docs/locked.md` и `configs/final.json` фиксируют основное сравнение.
+  `python scripts/final.py --check` сверяет входы и веса. Запуск без
+  `--check` генерирует Q0, Q3, S1 на test.
+- `docs/test.md` описывает `scripts/label_train.py`, `quality.py`,
+  `score_test.py`, `compare_test.py`, `analyze_annotations.py`.
+  Пороги S2 в `configs/quality.json`. Правила разметки в `docs/annotation.md`.
+- `docs/search.md` описывает `scripts/download_teacher.py`, `t5_candidates.py`,
+  `qwen_candidates.py`, `select_candidates.py`, `import_competitors.py`,
+  `score_archive.py` и `leaderboard.py`. Поиск по J разрешён отдельно от S1/S2.
+- `docs/related.md` — проверенные источники и методы конкурентов.
+  `report/` — LaTeX, библиография, инструкция по сборке и PDF.

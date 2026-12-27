@@ -139,7 +139,7 @@ def load_models(paths):
 
     models = {}
     for key, path in paths.items():
-        logging.info("CPU — %s %s", path.parent.name, path.name)
+        logging.info("Загрузка оценщика %s %s", path.parent.name, path.name)
         cls = AutoModel if key == "meaning" else AutoModelForSequenceClassification
         models[f"{key}_model"] = cls.from_pretrained(path, local_files_only=True).eval()
         models[f"{key}_tokenizer"] = AutoTokenizer.from_pretrained(path, local_files_only=True)

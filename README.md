@@ -126,3 +126,17 @@ python scripts/evaluate.py --baseline B1 --check-cli
 Для сдачи нужны PDF по
 [шаблону Overleaf](https://www.overleaf.com/read/vyqdnhjfjnwh) и ссылка
 на доступный проверяющим репозиторий в поле «Решение».
+
+## Финальное сравнение
+
+[Зафиксированный протокол](docs/locked.md) отделяет проверку гипотезы
+S1 − Q0 от дополнительных экспериментов. [Инструкция для test](docs/test.md)
+содержит команды `scripts/final.py`, `label_train.py`, `quality.py`,
+`score_test.py`, `compare_test.py` и `analyze_annotations.py`.
+Отдельно приведены [правила разметки](docs/annotation.md).
+
+[Поиск по J и архивные системы](docs/search.md) воспроизводятся скриптами
+`download_teacher.py`, `t5_candidates.py`, `qwen_candidates.py`,
+`select_candidates.py`, `import_competitors.py`, `score_archive.py`
+и `leaderboard.py`. [Обзор публикаций](docs/related.md) объясняет
+расхождения между автоматическим ранжированием и оценками людей.

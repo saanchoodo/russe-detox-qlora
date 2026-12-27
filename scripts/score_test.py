@@ -51,7 +51,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, default=ROOT / "runs/test")
     parser.add_argument("--offline", action="store_true")
-    parser.add_argument("names", nargs="+", choices=("B0", "B1", "Q0", "Q3", "S1", "S2", "S3", "T32", "Q16", *SYSTEMS))
+    parser.add_argument(
+        "names",
+        nargs="+",
+        choices=("B0", "B1", "Q0", "Q3", "S1", "S2", "S3", "T32", "Q16", *SYSTEMS),
+    )
     args = parser.parse_args()
     setup_logging(False)
     for system in args.names:
