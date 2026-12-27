@@ -160,3 +160,8 @@ S1 − Q0 от дополнительных экспериментов. [Инс�
 `select_candidates.py`, `expand.py`, `import_competitors.py`, `score_archive.py`
 и `leaderboard.py`. [Обзор публикаций](docs/related.md) объясняет
 расхождения между автоматическим ранжированием и оценками людей.
+
+Для дополнительной проверки на всех 875 строках используйте
+`python scripts/verify_cli.py --offline R02 S3 S4`.
+Процедура оценки согласия по заполненным бланкам в `scripts/blind_summary.py`
+описана в [конце инструкции](docs/search.md).

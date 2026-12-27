@@ -68,3 +68,5 @@
   `score_archive.py` и `leaderboard.py`. Поиск по J разрешён отдельно от S1/S2.
 - `docs/related.md` — проверенные источники и методы конкурентов.
   `report/` — LaTeX, библиография, инструкция по сборке и PDF.
+- Для сверки оригинальным CLI и анализа согласия двух запусков оценщика
+  см. `scripts/verify_cli.py` и `scripts/blind_summary.py`. Команды в `docs/search.md`.

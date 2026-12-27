@@ -45,3 +45,13 @@ def test_expansion_keeps_incumbent_and_excludes_copies():
     assert next(iter(extra)) == "неудачно"
     assert "Совсем плохо!" not in extra
     assert "Не нравится." in extra and "По-другому" in extra
+
+
+def test_binary_agreement():
+    from blind_summary import agreement
+
+    assert agreement([0, 1], [0, 1]) == {"agreement": 1.0, "kappa": 1.0}
+    assert agreement([0, 1], [1, 0]) == {"agreement": 0.0, "kappa": -1.0}
+    assert agreement([0], [0])["kappa"] is None
+    with pytest.raises(ValueError):
+        agreement([1], [2])
