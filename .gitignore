@@ -27,3 +27,25 @@ htmlcov/
 /runs/
 /logs/
 *.log
+
+# Веса, кеш Hugging Face и локальные предсказания
+/.cache/
+/models/
+/checkpoints/
+/predictions/
+/wandb/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+
+# Временные файлы LaTeX (PDF отчёта сохраняем)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
