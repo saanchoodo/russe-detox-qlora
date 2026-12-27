@@ -27,11 +27,12 @@ METHODS = {
     "S1": "QLoRA",
     "S2": "QLoRA с отбором пар",
     "S3": "QLoRA + ruT5",
+    "S4": "Расширенный поиск",
     "Q16": "16 вариантов QLoRA",
     "T32": "32 варианта ruT5",
 }
 CONTRASTS = ("R01", "R02", "T32", "Q16", "S2")
-SEARCH = {"Q16", "T32", "S3"}
+SEARCH = {"Q16", "T32", "S3", "S4"}
 
 
 def human_scores(folder, archive, test_hash, predictions_hash):
@@ -129,7 +130,10 @@ def leaderboard(folder):
         "systems": {name: entries[name] for name in order},
         "bootstrap": BOOTSTRAP,
         "contrasts": {
-            f"S3 - {name}": paired_interval(scores["S3"], scores[name]) for name in CONTRASTS
+            f"{base} - {name}": paired_interval(scores[base], scores[name])
+            for base in ("S3", "S4")
+            for name in (*CONTRASTS, "S3")
+            if name != base
         },
     }
 
@@ -145,7 +149,7 @@ def render(result):
     systems, contrasts = result["systems"], result["contrasts"]
     step, first = 39, 177
     end = first + step * len(systems)
-    height = end + 378
+    height = end + 378 + 35 * (len(contrasts) - 5)
     svg = ET.Element(
         "svg",
         xmlns="http://www.w3.org/2000/svg",
@@ -192,7 +196,7 @@ def render(result):
     text(
         1086,
         35,
-        f"test   ·   {result['rows']} комментариев   ·   {len(systems)} систем",
+        f"test   ·   {result['rows']} комментариев   ·   Системы · {len(systems)}",
         16,
         MUTED,
         anchor="end",
@@ -208,7 +212,7 @@ def render(result):
     text(950, 156, "Авто", 16, SEA, True, "end")
     text(1086, 156, "Люди", 16, RUST, True, "end")
     for i, name in enumerate(systems):
-        fill = "#E8F4F2" if name == "S3" else ("#F3F7F9" if i % 2 == 0 else "white")
+        fill = "#E8F4F2" if name in ("S3", "S4") else ("#F3F7F9" if i % 2 == 0 else "white")
         add("rect", x=20, y=first + i * step - 10, width=1080, height=step, fill=fill)
     x0, width = 383, 450
     for i in range(6):
@@ -219,8 +223,8 @@ def render(result):
         y = first + i * step + 10
         label = f"{name} / {entry['archive_id']}" if name in ALIASES.values() else name
         method = METHODS.get(name, entry["participant"] or name) + (" *" if name in SEARCH else "")
-        text(32, y + 6, label, 16, SEA if name == "S3" else INK, True)
-        text(139, y + 6, method, 17, INK, name == "S3")
+        text(32, y + 6, label, 16, SEA if name in ("S3", "S4") else INK, True)
+        text(139, y + 6, method, 17, INK, name in ("S3", "S4"))
         auto = entry["automatic"]["J"]
         line(x0, y, x0 + width * auto, y, SEA, 10)
         text(950, y + 6, fmt(auto), 17, SEA, True, "end")
@@ -234,13 +238,13 @@ def render(result):
     text(
         32,
         end + 20,
-        "* В Q16, T32 и S3 один и тот же J служит для отбора кандидатов и для итоговой оценки.",
+        "* В Q16, T32, S3 и S4 один и тот же J служит для отбора кандидатов и для итоговой оценки.",
         16,
         MUTED,
     )
     line(32, end + 43, 1086, end + 43)
     text(32, end + 82, "Разница автоматического J", 24, INK, True)
-    text(1086, end + 81, "S3 минус другая система", 17, MUTED, anchor="end")
+    text(1086, end + 81, "Сопоставление S3 и S4", 17, MUTED, anchor="end")
     limit = max(abs(n) for v in contrasts.values() for n in [v["delta_J"], *v["ci95"]])
     limit = max(0.1, math.ceil(limit * 10) / 10)
     scale = 258 / limit
@@ -248,7 +252,7 @@ def render(result):
         x = 450 + n * scale
         tick = f"{n:+.1f}".replace(".", ",").replace("-", "−") if n else "0"
         text(x, end + 118, tick, 15, MUTED, anchor="middle")
-        line(x, end + 128, x, end + 299, MUTED if n == 0 else LINE)
+        line(x, end + 128, x, height - 79, MUTED if n == 0 else LINE)
     text(821, end + 118, "ΔJ", 16, MUTED, True, "end")
     text(1086, end + 118, "95%-й интервал", 16, MUTED, True, "end")
     for i, (key, c) in enumerate(contrasts.items()):
@@ -262,14 +266,14 @@ def render(result):
         text(1086, y + 6, f"[{fmt(lo, True)} … {fmt(hi, True)}]", 17, INK, anchor="end")
     text(
         32,
-        end + 333,
-        "Парный bootstrap по комментариям, 10 000 перевыборок, seed 42. Правее нуля — в пользу S3.",
+        height - 45,
+        "Парный bootstrap по комментариям, 10 000 перевыборок, seed 42. Правее нуля — в пользу первой системы.",
         16,
         MUTED,
     )
     text(
         32,
-        end + 358,
+        height - 20,
         "Ручные оценки взяты из корпуса Protasov и соавт. (2026) и могут отличаться от таблицы конкурса.",
         16,
         MUTED,

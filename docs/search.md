@@ -21,7 +21,8 @@ PYTHONPATH=scripts python -c 'from evaluate import resources; resources(False)'
 python scripts/t5_candidates.py --split test --batch-size 512
 python scripts/qwen_candidates.py --split test --offline --batch-size 24
 python scripts/select_candidates.py --offline
-python scripts/score_test.py --offline Q16 T32 S3
+python scripts/expand.py --offline
+python scripts/score_test.py --offline Q16 T32 S3 S4
 ```
 
 - **ruT5.** [Опубликованная модель](https://huggingface.co/orzhan/rut5-base-detox-v2/tree/dd6cb8d1ea4d90179053779fe377139f94e23018)
@@ -42,6 +43,16 @@ python scripts/score_test.py --offline Q16 T32 S3
   также отдельно лучшие варианты подмножеств Q16 и T32.
   Итоговое сравнение выполняется отдельно на CPU по сохранённым строкам.
 
+- **S4.** При J ниже 0,90 расширяем поиск ещё на 256 вариантов
+  той же ruT5. Применяется seed 2026 плюс индекс первого входа батча.
+  Повторяем выбор, сохраняя исходного победителя и добавляя варианты с
+  исправлением пробелов у знаков препинания, прописной буквы в начале и
+  финального знака. Дополнительный поиск зафиксирован в `2ab29cf`
+  до появления ответов S3. Его цель — проверить, как меняется автоматический
+  результат, если выделить больше вычислений на трудные входы. Прямой
+  доступ к J может ухудшить связь между автоматической оценкой и реальным
+  качеством. Поэтому все варианты с поиском обозначены отдельно.
+
 ## Воспроизведение исторических результатов
 
 На GPU с установленными моделями оценщика выполните
@@ -61,9 +72,9 @@ python scripts/score_archive.py --offline
 выполните в Bash из корня проекта с активной CPU-средой
 
 ```bash
-extra=(--extra S2 --extra S3 --extra Q16 --extra T32)
+extra=(--extra S2 --extra S3 --extra S4 --extra Q16 --extra T32)
 for i in {01..13}; do extra+=(--extra "R$i"); done
-python scripts/compare_test.py "${extra[@]}" --blind-extra S2 --blind-extra S3 --blind-extra R01
+python scripts/compare_test.py "${extra[@]}" --blind-extra S2 --blind-extra S3 --blind-extra R01 --blind-extra S4
 python scripts/leaderboard.py
 python scripts/analyze_annotations.py "${extra[@]}"
 ```

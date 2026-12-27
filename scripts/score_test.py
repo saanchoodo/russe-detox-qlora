@@ -54,7 +54,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "names",
         nargs="+",
-        choices=("B0", "B1", "Q0", "Q3", "S1", "S2", "S3", "T32", "Q16", *SYSTEMS),
+        choices=("B0", "B1", "Q0", "Q3", "S1", "S2", "S3", "S4", "T32", "Q16", *SYSTEMS),
     )
     args = parser.parse_args()
     setup_logging(False)

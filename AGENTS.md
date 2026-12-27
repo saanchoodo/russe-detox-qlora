@@ -64,7 +64,7 @@
   `score_test.py`, `compare_test.py`, `analyze_annotations.py`.
   Пороги S2 в `configs/quality.json`. Правила разметки в `docs/annotation.md`.
 - `docs/search.md` описывает `scripts/download_teacher.py`, `t5_candidates.py`,
-  `qwen_candidates.py`, `select_candidates.py`, `import_competitors.py`,
+  `qwen_candidates.py`, `select_candidates.py`, `expand.py`, `import_competitors.py`,
   `score_archive.py` и `leaderboard.py`. Поиск по J разрешён отдельно от S1/S2.
 - `docs/related.md` — проверенные источники и методы конкурентов.
   `report/` — LaTeX, библиография, инструкция по сборке и PDF.

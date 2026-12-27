@@ -64,7 +64,7 @@ def analyze(folder, path, extra):
             metric: paired_interval(values[name], values[other])
             for metric, values in (("chrF2", chrf), ("J", joint))
         }
-        for name in ("S1", "S2")
+        for name in ("S1", "S2", "S3", "S4")
         if name in systems
         for other in systems
         if other != name

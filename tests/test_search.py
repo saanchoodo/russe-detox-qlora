@@ -33,3 +33,15 @@ def test_pool_alignment(tmp_path):
     for ids, n in [(["test:0"], 2), (["test:1"], 1)]:
         with pytest.raises(ValueError):
             read_pool(p, sha256(p), ids, n)
+
+
+def test_expansion_keeps_incumbent_and_excludes_copies():
+    from expand import extend, proofread
+
+    assert proofread("зачем ,Ира", "Что?") == "Зачем, Ира?"
+    assert proofread("В 9:15", "Позже.") == "В 9:15."
+    known = pool("Совсем плохо", ["неудачно", "не нравится"], [], [])
+    extra = extend("Совсем плохо", "неудачно", known, ["Совсем плохо!", "По-другому"])
+    assert next(iter(extra)) == "неудачно"
+    assert "Совсем плохо!" not in extra
+    assert "Не нравится." in extra and "По-другому" in extra

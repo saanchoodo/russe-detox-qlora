@@ -157,6 +157,6 @@ S1 − Q0 от дополнительных экспериментов. [Инс�
 
 [Поиск по J и архивные системы](docs/search.md) воспроизводятся скриптами
 `download_teacher.py`, `t5_candidates.py`, `qwen_candidates.py`,
-`select_candidates.py`, `import_competitors.py`, `score_archive.py`
+`select_candidates.py`, `expand.py`, `import_competitors.py`, `score_archive.py`
 и `leaderboard.py`. [Обзор публикаций](docs/related.md) объясняет
 расхождения между автоматическим ранжированием и оценками людей.

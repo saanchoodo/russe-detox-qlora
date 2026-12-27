@@ -76,7 +76,7 @@ def folder(tmp_path, monkeypatch):
 def test_leaderboard(folder):
     result = lb.leaderboard(folder)
     systems = result["systems"]
-    assert len(systems) == 20
+    assert len(systems) == 21
     assert {s: systems[s]["archive_id"] for s in ("B1", "B0")} == {"B1": "R07", "B0": "R10"}
     assert "R07" not in systems and "R10" not in systems
     assert result["baseline_checks"]["R07 - B1"]["delta_J"] == 0.0
@@ -84,14 +84,14 @@ def test_leaderboard(folder):
     assert systems["B1"]["human"]["J"] == 0.5
     assert systems["S3"]["human"] is None
     assert list(systems) == sorted(systems, key=lambda n: -systems[n]["automatic"]["J"])
-    assert len(result["contrasts"]) == 5
+    assert len(result["contrasts"]) == 11
     for name in lb.CONTRASTS:
         delta = systems["S3"]["automatic"]["J"] - systems[name]["automatic"]["J"]
         compare = result["contrasts"][f"S3 - {name}"]
         assert compare["delta_J"] == pytest.approx(delta)
         assert compare["ci95"][0] < delta < compare["ci95"][1]
     text = list(ElementTree.fromstring(lb.render(result)).itertext())
-    assert text.count("—") == 7
+    assert text.count("—") == 8
     assert "B1 / R07" in text and "S3 − Q16" in text
 
 
@@ -103,7 +103,7 @@ def test_score_each_baseline_only_once(folder):
         del report["files"][duplicate]
     write_json(path, report)
     systems = lb.leaderboard(folder)["systems"]
-    assert len(systems) == 20
+    assert len(systems) == 21
     assert systems["B0"]["human"]["J"] == systems["B1"]["human"]["J"] == 0.5
 
 
