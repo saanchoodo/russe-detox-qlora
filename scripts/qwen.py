@@ -56,6 +56,12 @@ def validate_config(cfg):
 def load_split(name):
     if name not in ("train", "dev"):
         raise ValueError("Этапы 3–4 используют только train и dev")
+    return verified_rows(name)
+
+
+def verified_rows(name):
+    if name not in SIZES:
+        raise ValueError(f"Неизвестная выборка {name}")
     stats = read_json(PROCESSED / "stats.json")
     path = PROCESSED / f"{name}.jsonl"
     digest = stats["sha256"][path.name]

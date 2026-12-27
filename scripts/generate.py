@@ -100,7 +100,7 @@ def generate(model, tokenizer, cfg, examples, dev, output, limit):
         with output.open(encoding="utf-8") as f:
             records = [json.loads(line) for line in f]
         if [r["id"] for r in records] != [r["id"] for r in dev[: len(records)]]:
-            raise ValueError("Сохранённые ответы нарушают порядок dev")
+            raise ValueError("Сохранённые ответы нарушают порядок выборки")
     logging.info("Продолжение %s с позиции %d", output.stem, len(records))
     while len(records) < limit:
         start = len(records)
@@ -124,20 +124,22 @@ def generate(model, tokenizer, cfg, examples, dev, output, limit):
     return records
 
 
-def run(args):
+def run(args, *, evaluation=None, name_override=None):
     cfg = read_json(args.config)
     validate_config(cfg)
     train, train_hash = load_split("train")
-    dev, dev_hash = load_split("dev")
+    split = "dev" if evaluation is None else "test"
+    dev, dev_hash = load_split("dev") if evaluation is None else evaluation
     examples = demonstrations(cfg, train) if args.system == "Q3" else []
     name = args.system
-    spec = {"config": cfg, "train": train_hash, "dev": dev_hash, "dtype": str(cuda_dtype())}
+    spec = {"config": cfg, "train": train_hash, split: dev_hash, "dtype": str(cuda_dtype())}
     if args.adapter:
         name = f"S1-{args.adapter.name}"
         spec["adapter"] = {
             file: sha256(args.adapter / file)
             for file in ("adapter_model.safetensors", "adapter_config.json")
         }
+    name = name_override or name
     folder = args.run_dir / "generation" / name
     bind_run(folder, spec)
     path = folder / f"{name}.jsonl"

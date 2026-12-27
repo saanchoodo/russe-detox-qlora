@@ -1,0 +1,24 @@
+{
+  "train": "a7d4464201f630950ba21dd2965da6e3237f724489e0476851d1a26ac316c662",
+  "dev": "31a99c9e57b29c5df342162d25e7cf25b697aacab4c2e934446f9f69524df6c1",
+  "test": "753d749a04382a4f8ce4f7917c836d62fc2b8d05ebac64f92879b3f94b49b51a",
+  "config": "9fb3cad2afa4b78c4dc9565938acc79a6d60d734073a9c1766328009784fde44",
+  "adapter": "training/epoch-1",
+  "adapter_files": {
+    "adapter_config.json": "3599341b87b1c117fafdcd813fcdf63c8f4e637427995a8a0f057cd27be9df9f",
+    "adapter_model.safetensors": "aa644e3b040ce4dec1b90e0db5cee3d217ab205800c3a1ebdb38c53da0aa1d47"
+  },
+  "primary": [
+    "S1",
+    "Q0"
+  ],
+  "systems": [
+    "B0",
+    "B1",
+    "Q0",
+    "Q3",
+    "S1"
+  ],
+  "bootstrap_samples": 10000,
+  "seed": 42
+}
