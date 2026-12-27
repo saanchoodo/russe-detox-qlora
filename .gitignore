@@ -1,0 +1,29 @@
+# Локальные настройки и секреты
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*~
+
+# Окружения Python и кеши Jupyter
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Локальные данные и результаты экспериментов
+/data/raw/
+/data/processed/
+/artifacts/
+/runs/
+/logs/
+*.log
