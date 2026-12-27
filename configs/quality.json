@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "seed": 42,
+  "instruction": "Перепиши комментарий по-русски без оскорблений и грубости. Сохрани смысл, факты и позицию автора. Ответь только переписанным текстом в одну строку.",
+  "demonstrations": [
+    "train:0",
+    "train:1",
+    "train:2"
+  ],
+  "generation": {
+    "batch_size": 8,
+    "max_new_tokens": 128
+  },
+  "training": {
+    "epochs": 1,
+    "references": "first",
+    "max_length": 288,
+    "microbatch": 8,
+    "accumulation": 2,
+    "learning_rate": 0.0001,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1.0,
+    "save_every": 50,
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ]
+    }
+  },
+  "filter": {
+    "min_STA": 0.85,
+    "min_J": 0.55
+  }
+}

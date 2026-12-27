@@ -239,6 +239,10 @@ def run(args):
     cfg = read_json(args.config)
     validate_config(cfg)
     rows, digest = load_split("train")
+    extra = {}
+    if "filter" in cfg:
+        from quality import selected
+        rows, extra["labels"] = selected(rows, digest, cfg["filter"])
     if args.check_data:
         tokenizer = tokenizer_for(cfg, args.offline)
         epochs = 1 if cfg["training"]["references"] == "first" else cfg["training"]["epochs"]
@@ -255,7 +259,7 @@ def run(args):
         return
     dtype = cuda_dtype()
     out = args.run_dir / ("pilot" if args.pilot else "training")
-    bind_run(out, {"config": cfg, "train": digest, "dtype": str(dtype), "pilot": args.pilot})
+    bind_run(out, {"config": cfg, "train": digest, "dtype": str(dtype), "pilot": args.pilot, **extra})
     if (out / "training.json").exists():
         logging.info("Обучение завершено ранее в %s", out)
         return

@@ -118,3 +118,43 @@ python scripts/compare_test.py --ratings runs/test/blind/judge1.csv \
 Укажите происхождение разметки и ограничения в отчёте. Эти величины
 не заменяют официальный ручной рейтинг RUSSE и не доказывают SOTA.
 Сырые бланки, ключ и ответы остаются вне Git.
+
+## Запуск с зафиксированными весами
+
+На машине с подготовленной `.venv-gpu`, кешем и адаптером S1 по пути
+`runs/qwen42/training/epoch-1/` можно восстановить основной запуск.
+Команда `--check` проверяет SHA-256 входов, конфигурации и файлов адаптера.
+Для иных весов нужен отдельный протокол с собственными хешами.
+
+```bash
+export HF_HOME="$PWD/.cache/huggingface" TOKENIZERS_PARALLELISM=false
+.venv-gpu/bin/python scripts/final.py --check
+.venv-gpu/bin/python scripts/final.py --offline
+```
+
+Отдельный опыт S2 отбирает эталоны train по [фиксированным порогам](locked.md).
+Для отбора на CPU выполните `python scripts/label_train.py --offline`
+после загрузки оценщика. Перенесите каталог `runs/train-labels/` на GPU.
+
+```bash
+.venv-gpu/bin/python scripts/quality.py --stage check --offline
+.venv-gpu/bin/python scripts/quality.py --stage train --offline
+.venv-gpu/bin/python scripts/quality.py --stage dev --offline
+```
+
+Для S2 на CPU после переноса выходов dev используйте
+`python scripts/evaluate.py --offline --predictions runs/quality/generation/S2/S2.jsonl --output runs/quality/scores/S2`.
+На GPU запустите `.venv-gpu/bin/python scripts/quality.py --stage test --offline`.
+Перенесите каталог `runs/test/` обратно на CPU. Команды для всех шести систем
+после переноса выполняются в активированной `.venv`.
+
+```bash
+python scripts/score_test.py --offline B0 B1 Q0 Q3 S1 S2
+python scripts/compare_test.py --extra S2 --blind-extra S2
+python scripts/analyze_annotations.py --extra S2
+```
+
+Последняя команда рассчитана на локальные эталоны в
+`runs/annotations/references.jsonl`. Системы получают те же 100 ID,
+что и в бланке. Скрипт проверяет порядок разметки, считает chrF₂ относительно
+новых эталонов и агрегирует исходные значения J на подвыборках.
