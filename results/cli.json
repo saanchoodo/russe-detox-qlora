@@ -1,0 +1,65 @@
+{
+  "R02": {
+    "system": "R02",
+    "split": "test",
+    "rows": 875,
+    "revision": "a2f79da9f0c11de5c6c0f55a62899db1eff426ff",
+    "predictions_sha256": "8a6f8c2599bf2595f27f1e254ed7e8d8f24262d81e2fef4f08e48365fdc0f343",
+    "batch_size": 8,
+    "device": "cpu",
+    "cli": {
+      "STA": "0.9749",
+      "SIM": "0.9351",
+      "FL": "0.9587",
+      "J": "0.8735"
+    },
+    "wrapper": {
+      "STA": "0.9749",
+      "SIM": "0.9351",
+      "FL": "0.9587",
+      "J": "0.8735"
+    }
+  },
+  "S3": {
+    "system": "S3",
+    "split": "test",
+    "rows": 875,
+    "revision": "a2f79da9f0c11de5c6c0f55a62899db1eff426ff",
+    "predictions_sha256": "af3df214ce7f967b0e9fd96ac8252f3841c0337ca3c6e25362271177576fe9de",
+    "batch_size": 8,
+    "device": "cpu",
+    "cli": {
+      "STA": "0.9872",
+      "SIM": "0.8944",
+      "FL": "0.9844",
+      "J": "0.8703"
+    },
+    "wrapper": {
+      "STA": "0.9872",
+      "SIM": "0.8944",
+      "FL": "0.9844",
+      "J": "0.8703"
+    }
+  },
+  "S4": {
+    "system": "S4",
+    "split": "test",
+    "rows": 875,
+    "revision": "a2f79da9f0c11de5c6c0f55a62899db1eff426ff",
+    "predictions_sha256": "14250cce76f26b846adc8fb0bb94e8b986c1297d5be0f01272aa98769ca942ad",
+    "batch_size": 8,
+    "device": "cpu",
+    "cli": {
+      "STA": "0.9869",
+      "SIM": "0.9017",
+      "FL": "0.9883",
+      "J": "0.8801"
+    },
+    "wrapper": {
+      "STA": "0.9869",
+      "SIM": "0.9017",
+      "FL": "0.9883",
+      "J": "0.8801"
+    }
+  }
+}

@@ -24,8 +24,8 @@
 | `NAME/scores.jsonl` | Оценки по ID от `evaluate.py` |
 | `NAME/summary.json` | Сводка той же системы и ревизии |
 | `comparison.json` | Компоненты, J, разницы, интервалы, затраты и хеши |
-| `blind/ballot.csv` | Бланк без названий систем |
-| `blind/key.json` | Ключ с названиями систем и ID исходников для организатора проверки |
+| `blind-main/ballot.csv` | Бланк без названий систем |
+| `blind-main/key.json` | Ключ с названиями систем и ID исходников для организатора проверки |
 
 При наличии готовых оценок переходите сразу к сравнению. Для первого расчёта
 по сохранённым ответам выполните из корня проекта следующие команды.
@@ -45,7 +45,7 @@ done
 Сравнение работает без загрузки моделей и повторного вычисления метрик.
 
 ```bash
-python scripts/compare_test.py
+python scripts/compare_test.py --blind-dir runs/test/blind-main
 ```
 
 Скрипт сверяет хеш test и параметры сравнения с
@@ -104,8 +104,8 @@ python scripts/compare_test.py --extra X --blind-extra X --blind-dir runs/test/b
 бланки и сверяет исходники и ответы с сохранённой генерацией.
 
 ```bash
-python scripts/compare_test.py --ratings runs/test/blind/judge1.csv \
-    runs/test/blind/judge2.csv --judge-kind human
+python scripts/compare_test.py --blind-dir runs/test/blind-main --ratings runs/test/blind-main/judge1.csv \
+    runs/test/blind-main/judge2.csv --judge-kind human
 ```
 
 Передайте ровно столько файлов, сколько оценщиков завершили проверку.
@@ -121,18 +121,32 @@ python scripts/compare_test.py --ratings runs/test/blind/judge1.csv \
 
 ## Запуск с зафиксированными весами
 
-На машине с подготовленной `.venv-gpu`, кешем и адаптером S1 по пути
-`runs/qwen42/training/epoch-1/` можно восстановить основной запуск.
-Команда `--check` проверяет SHA-256 входов, конфигурации и файлов адаптера.
-Для иных весов нужен отдельный протокол с собственными хешами.
+Сначала подготовьте данные и распакуйте [адаптеры из релиза](../README.md#готовые-адаптеры).
+На чистой машине с NVIDIA GPU и CUDA выполните из корня проекта
 
 ```bash
+python3.11 -m venv .venv-gpu
+.venv-gpu/bin/python -m pip install -r requirements/search.txt
 export HF_HOME="$PWD/.cache/huggingface" TOKENIZERS_PARALLELISM=false
 .venv-gpu/bin/python scripts/final.py --check
-.venv-gpu/bin/python scripts/final.py --offline
+.venv-gpu/bin/python scripts/final.py
+.venv-gpu/bin/python scripts/quality.py --stage test --offline
 ```
 
-Отдельный опыт S2 отбирает эталоны train по [фиксированным порогам](locked.md).
+Команда `--check` проверяет SHA-256 входов, конфигурации и файлов S1.
+Следующая команда при первом запуске скачает базовую Qwen и подготовит
+Q0, Q3, S1. При наличии кеша можно добавить `--offline`. Последняя команда
+создаёт жадные ответы S2 с использованием того же кеша.
+Для собственных весов нужен отдельный протокол с их контрольными суммами.
+
+Если нужны только результаты по готовым весам, переходите к
+[оценке](#оценка-шести-систем), затем к [поиску](search.md).
+Для повторного обучения S1 см. [описание запуска](gpu.md).
+
+### Повторное обучение S2
+
+S2 отбирает эталоны train по [фиксированным порогам](locked.md).
+Выполняйте в отдельной копии без готового S2.
 Для отбора на CPU выполните `python scripts/label_train.py --offline`
 после загрузки оценщика. Перенесите каталог `runs/train-labels/` на GPU.
 
@@ -145,16 +159,19 @@ export HF_HOME="$PWD/.cache/huggingface" TOKENIZERS_PARALLELISM=false
 Для S2 на CPU после переноса выходов dev используйте
 `python scripts/evaluate.py --offline --predictions runs/quality/generation/S2/S2.jsonl --output runs/quality/scores/S2`.
 На GPU запустите `.venv-gpu/bin/python scripts/quality.py --stage test --offline`.
+
+### Оценка шести систем
+
 Перенесите каталог `runs/test/` обратно на CPU. Команды для всех шести систем
 после переноса выполняются в активированной `.venv`.
 
 ```bash
 python scripts/score_test.py --offline B0 B1 Q0 Q3 S1 S2
-python scripts/compare_test.py --extra S2 --blind-extra S2
-python scripts/analyze_annotations.py --extra S2
+python scripts/compare_test.py --extra S2 --blind-extra S2 --blind-dir runs/test/blind-s2
+test ! -f runs/annotations/references.jsonl || python scripts/analyze_annotations.py --extra S2
 ```
 
-Последняя команда рассчитана на локальные эталоны в
+Последняя команда выполняет дополнительный анализ только при наличии локальных эталонов в
 `runs/annotations/references.jsonl`. Системы получают те же 100 ID,
 что и в бланке. Скрипт проверяет порядок разметки, считает chrF₂ относительно
 новых эталонов и агрегирует исходные значения J на подвыборках.

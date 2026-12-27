@@ -1,0 +1,54 @@
+{
+  "judge_kind": "model",
+  "judges": 2,
+  "sources": 100,
+  "seed": 42,
+  "ratings_sha256": [
+    "a9101c7640591b1fef3c00d62b5a94b35005c2e33eb80b86dd77ccbb3e54f591",
+    "e56f92f8b413d1c13b9df8f09aeab0910139a02adfeb187c32f5d0565021943e"
+  ],
+  "systems": {
+    "B1": {
+      "neutral": 0.76,
+      "meaning": 0.835,
+      "language": 0.92,
+      "all_pass": 0.62
+    },
+    "Q0": {
+      "neutral": 0.805,
+      "meaning": 0.395,
+      "language": 0.88,
+      "all_pass": 0.3
+    },
+    "R01": {
+      "neutral": 0.715,
+      "meaning": 0.8,
+      "language": 0.935,
+      "all_pass": 0.535
+    },
+    "S1": {
+      "neutral": 0.81,
+      "meaning": 0.85,
+      "language": 0.9,
+      "all_pass": 0.65
+    },
+    "S2": {
+      "neutral": 0.675,
+      "meaning": 0.815,
+      "language": 0.895,
+      "all_pass": 0.505
+    },
+    "S3": {
+      "neutral": 0.645,
+      "meaning": 0.67,
+      "language": 0.72,
+      "all_pass": 0.34
+    },
+    "S4": {
+      "neutral": 0.63,
+      "meaning": 0.655,
+      "language": 0.735,
+      "all_pass": 0.32
+    }
+  }
+}

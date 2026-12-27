@@ -1,0 +1,180 @@
+{
+  "Q0": {
+    "system": "Q0",
+    "do_sample": false,
+    "num_beams": 1,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "predictions_sha256": "0c60e0b07fcdd348a46cebf16b1e3eac3879007a05688ba7a2688048d89ba44e",
+    "generation_seconds": 216.7774007500848,
+    "rows_per_second": 4.0363986143037,
+    "first_32": {
+      "rows": 32,
+      "empty": 0,
+      "no_eos": 0,
+      "multiline": 0,
+      "copied": 0,
+      "refusal_hints": 0
+    },
+    "rows": 875,
+    "empty": 0,
+    "no_eos": 1,
+    "multiline": 17,
+    "copied": 1,
+    "refusal_hints": 7,
+    "device": "NVIDIA GeForce RTX 5090",
+    "peak_allocated_bytes": 7071596544,
+    "peak_reserved_bytes": 7230980096
+  },
+  "Q3": {
+    "system": "Q3",
+    "do_sample": false,
+    "num_beams": 1,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "predictions_sha256": "cc0ec5bf597d7313044e24cbd424d7aa0321568b44b99dcb5837d855c4a2d8bb",
+    "generation_seconds": 217.6963767718989,
+    "rows_per_second": 4.019359499569532,
+    "first_32": {
+      "rows": 32,
+      "empty": 0,
+      "no_eos": 0,
+      "multiline": 0,
+      "copied": 1,
+      "refusal_hints": 0
+    },
+    "rows": 875,
+    "empty": 0,
+    "no_eos": 0,
+    "multiline": 15,
+    "copied": 6,
+    "refusal_hints": 1,
+    "device": "NVIDIA GeForce RTX 5090",
+    "peak_allocated_bytes": 7071596544,
+    "peak_reserved_bytes": 7203717120
+  },
+  "S1": {
+    "system": "S1",
+    "do_sample": false,
+    "num_beams": 1,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "predictions_sha256": "43a8273e8d9b23c955abe42065f415b711e9fa8cf66f202bc0ac6dcbacbd404b",
+    "generation_seconds": 232.5622001801967,
+    "rows_per_second": 3.7624343049817286,
+    "first_32": {
+      "rows": 32,
+      "empty": 0,
+      "no_eos": 0,
+      "multiline": 0,
+      "copied": 0,
+      "refusal_hints": 0
+    },
+    "rows": 875,
+    "empty": 0,
+    "no_eos": 0,
+    "multiline": 0,
+    "copied": 20,
+    "refusal_hints": 0,
+    "device": "NVIDIA GeForce RTX 5090",
+    "peak_allocated_bytes": 7071596544,
+    "peak_reserved_bytes": 7243563008
+  },
+  "S2": {
+    "system": "S2",
+    "do_sample": false,
+    "num_beams": 1,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "predictions_sha256": "be23de360e3b48e7ce9115950482aac964aa4f016736ea68a02305d3c3a70afa",
+    "generation_seconds": 232.57916418183598,
+    "rows_per_second": 3.7621598782421626,
+    "first_32": {
+      "rows": 32,
+      "empty": 0,
+      "no_eos": 0,
+      "multiline": 0,
+      "copied": 0,
+      "refusal_hints": 0
+    },
+    "rows": 875,
+    "empty": 0,
+    "no_eos": 0,
+    "multiline": 0,
+    "copied": 28,
+    "refusal_hints": 0,
+    "device": "NVIDIA GeForce RTX 5090",
+    "peak_allocated_bytes": 7071596544,
+    "peak_reserved_bytes": 7243563008
+  },
+  "Q16": {
+    "system": "Q16",
+    "rows": 875,
+    "predictions_sha256": "541fb1eafe95c43177538a0241207c46cacde75a414a919bea957193436ee815",
+    "empty": 0,
+    "origins": {
+      "Qwen": 875
+    },
+    "unique_candidates": 8987,
+    "shared_selection_seconds": 92.84602718695533,
+    "device": "NVIDIA GeForce RTX 5090",
+    "peak_allocated_bytes": 2966202368,
+    "peak_reserved_bytes": 5737807872
+  },
+  "T32": {
+    "system": "T32",
+    "rows": 875,
+    "predictions_sha256": "b141ebfc151b1b08e06f5d3ebac8fedd36850b74fcb145328e89c1fddad66dd6",
+    "empty": 0,
+    "origins": {
+      "T5": 875
+    },
+    "unique_candidates": 20681,
+    "shared_selection_seconds": 92.84602718695533,
+    "device": "NVIDIA GeForce RTX 5090",
+    "peak_allocated_bytes": 2966202368,
+    "peak_reserved_bytes": 5737807872
+  },
+  "S3": {
+    "system": "S3",
+    "rows": 875,
+    "predictions_sha256": "af3df214ce7f967b0e9fd96ac8252f3841c0337ca3c6e25362271177576fe9de",
+    "empty": 0,
+    "origins": {
+      "T5": 620,
+      "Qwen": 251,
+      "greedy": 4
+    },
+    "unique_candidates": 82584,
+    "shared_selection_seconds": 92.84602718695533,
+    "device": "NVIDIA GeForce RTX 5090",
+    "peak_allocated_bytes": 2966202368,
+    "peak_reserved_bytes": 5737807872
+  },
+  "S4": {
+    "system": "S4",
+    "rows": 875,
+    "predictions_sha256": "14250cce76f26b846adc8fb0bb94e8b986c1297d5be0f01272aa98769ca942ad",
+    "empty": 0,
+    "expanded_rows": 450,
+    "origins": {
+      "incumbent": 619,
+      "proofread": 18,
+      "additional": 238
+    },
+    "scored_candidates": 194678,
+    "generation_seconds": 267.11731848848285,
+    "selection_seconds": 202.5329145109281,
+    "device": "NVIDIA GeForce RTX 5090",
+    "peak_allocated_bytes": 3048272896,
+    "peak_reserved_bytes": 7717519360
+  }
+}

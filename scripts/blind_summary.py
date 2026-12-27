@@ -30,7 +30,10 @@ def run(folder, paths):
 
     key = read_json(folder / "key.json")
     with (folder / "ballot.csv").open(encoding="utf-8-sig", newline="") as stream:
-        ballot = {r["item"]: r for r in csv.DictReader(stream)}
+        ballot = {
+            r["item"]: {k: r[k] for k in ("item", "source", "answer")}
+            for r in csv.DictReader(stream)
+        }
     if key.keys() != ballot.keys():
         raise ValueError("Разметка и ключ не соответствуют друг другу")
     report = read_json(folder / "ratings_model.json")

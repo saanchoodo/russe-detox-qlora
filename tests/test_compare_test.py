@@ -6,6 +6,7 @@ import sys
 
 import pytest
 
+import blind_summary
 import compare_test as ct
 import evaluate
 from common import REVISION, SIZES, sha256, write_json, write_jsonl
@@ -165,6 +166,12 @@ def test_paired_ballots_and_grading(run):
     fill(run / "two.csv", [{**x, "meaning": 0} for x in entries])
     report = ct.aggregate([run / "one.csv", run / "two.csv"], ballot, key, "model")
     assert report["judge_kind"] == "model" and report["judges"] == 2
+    ct.atomic_json(run / "ratings_model.json", report)
+    blind_summary.run(run, [run / "one.csv", run / "two.csv"])
+    votes = read_json(run / "votes.json")
+    assert len(votes["items"]) == 300
+    assert votes["agreement"]["meaning"]["kappa"] == 0
+    assert votes["agreement"]["neutral"]["kappa"] == 1
     assert report["systems"]["S1"] == {
         "neutral": 1.0,
         "meaning": 0.5,

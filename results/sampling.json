@@ -1,0 +1,97 @@
+{
+  "Qwen": {
+    "config": {
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "seed": 42,
+      "instruction": "Перепиши комментарий по-русски без оскорблений и грубости. Сохрани смысл, факты и позицию автора. Ответь только переписанным текстом в одну строку.",
+      "demonstrations": [
+        "train:0",
+        "train:1",
+        "train:2"
+      ],
+      "generation": {
+        "batch_size": 8,
+        "max_new_tokens": 128
+      },
+      "training": {
+        "epochs": 1,
+        "references": "first",
+        "max_length": 288,
+        "microbatch": 8,
+        "accumulation": 2,
+        "learning_rate": 0.0001,
+        "warmup_ratio": 0.03,
+        "max_grad_norm": 1.0,
+        "save_every": 50,
+        "lora": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj"
+          ]
+        }
+      },
+      "filter": {
+        "min_STA": 0.85,
+        "min_J": 0.55
+      }
+    },
+    "weights": "092cfbf5ab77c59b5cf5efb2cfc70e954a394750c83bb9fcd80dcc4dcecb6c2a",
+    "inputs": "753d749a04382a4f8ce4f7917c836d62fc2b8d05ebac64f92879b3f94b49b51a",
+    "rows": 875,
+    "batch_size": 24,
+    "temperatures": [
+      0.7,
+      1.0
+    ],
+    "repeats": 8,
+    "top_p": 0.95,
+    "sha256": "1865d5677cbbb8b814b104e349702c1ac704230a715066bdaa5d613134d90c92",
+    "generation_seconds": 393.33897991693755,
+    "device": "NVIDIA GeForce RTX 5090",
+    "peak_allocated_bytes": 10607950848,
+    "peak_reserved_bytes": 16961765376
+  },
+  "T5": {
+    "spec": {
+      "split": "test",
+      "input_sha256": "753d749a04382a4f8ce4f7917c836d62fc2b8d05ebac64f92879b3f94b49b51a",
+      "model": "orzhan/rut5-base-detox-v2",
+      "revision": "dd6cb8d1ea4d90179053779fe377139f94e23018",
+      "files": {
+        "pytorch_model.bin": "ed890ad90ee0bc40ef22a729000031cebefeb42566c8c46e23b69a601bbdb777",
+        "spiece.model": "c43d5d89523c7b40603a3164ce65244b8f604adea7c191ab7ce55f3ef3907700",
+        "config.json": "751a47deb9a50c3dc8dc0fc66d14653c70aa1343f990e30ece254c973eac6825",
+        "tokenizer_config.json": "b0c5dee2f3c26e3af4b6b283b5d185a61ecf5dece96aa826a3343c37dbe98ccd",
+        "special_tokens_map.json": "4720c0fddbe4c5991334f85ad7073d9bd0a294a8ba4641a2f8dab614ca825949"
+      },
+      "samples": 128,
+      "batch_size": 512,
+      "seed": 42,
+      "seed_rule": "seed + first source index in batch",
+      "prefix": "",
+      "greedy_first": true,
+      "temperatures": [
+        0.85,
+        1.0,
+        1.15,
+        1.35
+      ],
+      "max_new_tokens": 64,
+      "top_k": 50,
+      "dtype": "bfloat16",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.55.4"
+    },
+    "rows": 875,
+    "bytes": 13896145,
+    "sha256": "dcf3ae9f1a6fe696e2d239151bb4e6ad2ce93483674601774596e78a0bf1aa98",
+    "generation_seconds": 311.4740963987424,
+    "peak_allocated_bytes": 3048274432
+  }
+}
