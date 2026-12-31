@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="532" viewBox="0 0 1000 532" role="img" aria-labelledby="name description">
+  <title id="name">Как система выбирает один ответ на комментарий</title>
+  <desc id="description">Из 16 вариантов Qwen, 128 вариантов ruT5 и двух одиночных ответов Qwen отбираем лучший. Для 450 комментариев добавляем по 256 вариантов ruT5. У всех 875 проверяем правки оформления, сохраняем прежний вариант и выбираем лучший по оценке за ответ.</desc>
+  <style>
+    text {font-family:"Liberation Sans",Arial,sans-serif;text-anchor:middle;fill:#182d40;font-size:21px}
+    .head {font-weight:700}
+    .small {font-size:19px;fill:#405b70}
+    .box {fill:#fff;stroke:#b9cdd5;stroke-width:1.5}
+    .white {fill:white}
+    .teal {fill:#006964}
+    .arrow {fill:none;stroke:#496b7c;stroke-width:2;marker-end:url(#tip)}
+  </style>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0 L6.5 3.5 L0 7Z" fill="#496b7c"/></marker>
+  </defs>
+  <rect width="1000" height="532" rx="14" fill="#f3f7f8"/>
+  <rect x="22" y="20" width="306" height="80" rx="8" class="box"/>
+  <rect x="347" y="20" width="306" height="80" rx="8" class="box"/>
+  <rect x="672" y="20" width="306" height="80" rx="8" class="box"/>
+  <text x="175" y="53" class="head">Qwen с адаптером S2</text>
+  <text x="175" y="80" class="small">16 вариантов</text>
+  <text x="500" y="53" class="head">ruT5 версии 2</text>
+  <text x="500" y="80" class="small">128 вариантов</text>
+  <text x="825" y="53" class="head">Два адаптера Qwen</text>
+  <text x="825" y="80" class="small">По одному ответу</text>
+  <path class="arrow" d="M175 101V132"/><path class="arrow" d="M500 101V132"/><path class="arrow" d="M825 101V132"/>
+  <rect x="22" y="133" width="956" height="60" rx="8" fill="#182d40"/>
+  <text x="500" y="171" class="white"><tspan class="head">Первый отбор (S3)</tspan> · Убираем повторы и отказы, выбираем лучший ответ</text>
+  <path class="arrow" d="M256 193V224"/><path class="arrow" d="M744 193V224"/>
+  <rect x="22" y="225" width="468" height="88" rx="8" stroke="#006964" stroke-width="1.5" fill="#e1f3ee"/>
+  <rect x="510" y="225" width="468" height="88" rx="8" class="box"/>
+  <text x="256" y="261" class="head teal">Балл ниже 0,90 или ответа нет</text>
+  <text x="256" y="291" class="small">Ещё 256 вариантов ruT5</text>
+  <text x="744" y="261" class="head">Балл от 0,90</text>
+  <text x="744" y="291" class="small">Дополнительная генерация не нужна</text>
+  <path class="arrow" d="M256 314V345"/><path class="arrow" d="M744 314V345"/>
+  <rect x="22" y="346" width="956" height="74" rx="8" class="box"/>
+  <text x="500" y="377" class="head">Для всех комментариев</text>
+  <text x="500" y="403" class="small">Сохраняем первый выбор и добавляем версии с правками регистра, пробелов и пунктуации</text>
+  <path class="arrow" d="M500 421V451"/>
+  <rect x="22" y="452" width="956" height="60" rx="8" fill="#006964"/>
+  <text x="500" y="490" class="white head">Итоговый отбор (S4) · Сравниваем ответ S3 с новыми и выбираем лучший</text>
+</svg>
